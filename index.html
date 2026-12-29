@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Goro Secondary School — Portal</title>
+<style>
+  :root{
+    --navy:#0b2545; --navy2:#13315c; --blue:#1e5fa8; --accent:#f2b134;
+    --green:#12a67a; --red:#e5484d; --bg:#f4f6f9; --card:#fff;
+    --line:#e3e8ef; --text:#1b2a41; --muted:#6b7a90;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  input,select{font-family:inherit}
+
+  /* ---------- LOGIN ---------- */
+  .login-wrap{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+  .login-brand{
+    background:linear-gradient(150deg,#0b2545 0%,#13315c 55%,#1e5fa8 100%);
+    color:#fff;padding:56px 56px;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  }
+  .login-brand::after{
+    content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,177,52,.22),transparent 68%);
+    right:-180px;bottom:-180px;
+  }
+  .logo{
+    width:64px;height:64px;border-radius:16px;background:var(--accent);color:var(--navy);
+    display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:.5px;
+    box-shadow:0 8px 24px rgba(242,177,52,.35);
+  }
+  .login-brand h1{font-size:34px;line-height:1.15;margin-top:28px;letter-spacing:-.5px}
+  .login-brand .sub{color:#a9c4e6;margin-top:10px;font-size:16px;max-width:420px;line-height:1.5}
+  .features{list-style:none;margin-top:40px;display:grid;gap:16px;max-width:430px;position:relative;z-index:1}
+  .features li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#d6e4f5}
+  .features .dot{
+    width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.13);
+    display:grid;place-items:center;font-size:12px;color:var(--accent);flex-shrink:0;margin-top:1px;
+  }
+  .brand-footer{margin-top:auto;font-size:12.5px;color:#7f9dc0;position:relative;z-index:1}
+
+  .login-form{display:flex;flex-direction:column;justify-content:center;padding:56px;background:#fff}
+  .login-form h2{font-size:26px;letter-spacing:-.4px}
+  .login-form .hint{color:var(--muted);font-size:14px;margin-top:6px;margin-bottom:28px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;color:#43566e;margin-bottom:7px}
+  .field input{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+    font-size:15px;transition:.15s;background:#fbfcfe;
+  }
+  .field input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(30,95,168,.1)}
+  .btn-primary{
+    width:100%;padding:13px;background:var(--navy);color:#fff;border-radius:10px;
+    font-size:15px;font-weight:600;transition:.15s;margin-top:6px;
+  }
+  .btn-primary:hover{background:var(--navy2)}
+  .error{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
+  .demo{margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+  .demo h4{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin-bottom:14px}
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .demo-btn{
+    padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;text-align:left;
+    background:#fbfcfe;transition:.15s;
+  }
+  .demo-btn:hover{border-color:var(--blue);background:#f2f7fd}
+  .demo-btn b{display:block;font-size:13.5px;color:var(--navy)}
+  .demo-btn span{font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}
+
+  /* ---------- SHELL ---------- */
+  .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+  .sidebar{
+    background:var(--navy);color:#fff;padding:22px 16px;display:flex;flex-direction:column;
+    position:sticky;top:0;height:100vh;
+  }
+  .side-brand{display:flex;gap:12px;align-items:center;padding:6px 8px 22px}
+  .side-brand .logo{width:42px;height:42px;border-radius:11px;font-size:15px}
+  .side-brand .nm{font-size:14px;font-weight:700;line-height:1.25}
+  .side-brand .nm small{display:block;font-weight:400;color:#8aa8cc;font-size:11.5px;margin-top:2px}
+  .nav{display:grid;gap:3px;margin-top:6px}
+  .nav-item{
+    display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;
+    color:#b9cde5;font-size:14px;font-weight:500;width:100%;text-align:left;transition:.14s;
+  }
+  .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+  .nav-item.active{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(30,95,168,.4)}
+  .nav-item .ic{width:18px;text-align:center;font-size:14px;opacity:.9}
+  .side-foot{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+  .logout{
+    display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;
+    color:#ff9a9e;font-size:13.5px;font-weight:500;width:100%;text-align:left;
+  }
+  .logout:hover{background:rgba(229,72,77,.14)}
+
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 30px;background:#fff;border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:20;
+  }
+  .topbar h2{font-size:19px;letter-spacing:-.3px}
+  .user-chip{display:flex;align-items:center;gap:12px}
+  .user-chip .av{
+    width:40px;height:40px;border-radius:11px;background:var(--navy);color:var(--accent);
+    display:grid;place-items:center;font-weight:700;font-size:14px;
+  }
+  .user-chip .meta{text-align:right;line-height:1.3}
+  .user-chip .meta b{font-size:13.5px;display:block}
+  .user-chip .meta span{font-size:11.5px;color:var(--muted);text-transform:capitalize}
+  .content{padding:28px 30px 60px;max-width:1240px;width:100%}
+
+  /* ---------- COMPONENTS ---------- */
+  .page-head{margin-bottom:22px}
+  .page-head h3{font-size:22px;letter-spacing:-.4px}
+  .page-head p{color:var(--muted);font-size:14px;margin-top:5px}
+
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;
+    position:relative;overflow:hidden;
+  }
+  .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+  .stat.g::before{background:var(--green)} .stat.a::before{background:var(--accent)}
+  .stat.r::before{background:var(--red)}
+  .stat .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:600}
+  .stat .val{font-size:27px;font-weight:700;margin-top:8px;letter-spacing:-.7px}
+  .stat .sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .card-head{
+    padding:16px 18px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .card-head h4{font-size:15px;letter-spacing:-.2px}
+  .card-head .tag{font-size:11.5px;color:var(--muted);background:#f2f5f9;padding:4px 10px;border-radius:20px}
+  .card-body{padding:18px}
+  .card-body.tight{padding:0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{
+    text-align:left;padding:11px 16px;background:#f8fafc;color:#5a6b82;
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  td{padding:12px 16px;border-bottom:1px solid #f0f3f7;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcfe}
+
+  .pill{
+    display:inline-block;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:700;
+    letter-spacing:.2px;
+  }
+  .p-a{background:#e6f7f1;color:#0d7a5b}
+  .p-b{background:#e8f1fb;color:#1a5a9e}
+  .p-c{background:#fdf3e2;color:#a9700f}
+  .p-d{background:#fdecec;color:#c23a3e}
+  .p-f{background:#fdecec;color:#c23a3e}
+  .p-ok{background:#e6f7f1;color:#0d7a5b}
+  .p-late{background:#fdf3e2;color:#a9700f}
+  .p-abs{background:#fdecec;color:#c23a3e}
+
+  .bar-row{display:grid;grid-template-columns:120px 1fr 52px;gap:12px;align-items:center;margin-bottom:11px;font-size:13px}
+  .bar-track{height:9px;background:#eef2f7;border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),#3b86d6)}
+  .bar-fill.g{background:linear-gradient(90deg,var(--green),#3ecfa4)}
+  .bar-fill.a{background:linear-gradient(90deg,#e0a020,var(--accent))}
+  .bar-val{text-align:right;font-weight:700;color:#43566e;font-size:12.5px}
+
+  .empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+  .ann{padding:15px 18px;border-bottom:1px solid #f0f3f7}
+  .ann:last-child{border-bottom:none}
+  .ann h5{font-size:14.5px;margin-bottom:5px}
+  .ann p{font-size:13px;color:#54657c;line-height:1.55}
+  .ann .meta{font-size:11.5px;color:var(--muted);margin-top:8px}
+
+  .select-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  select,.date-input{
+    padding:10px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;
+    background:#fbfcfe;min-width:170px;
+  }
+  select:focus,.date-input:focus{outline:none;border-color:var(--blue);background:#fff}
+
+  .score-input{
+    width:64px;padding:6px 8px;border:1.5px solid var(--line);border-radius:7px;
+    font-size:13px;text-align:center;background:#fbfcfe;
+  }
+  .score-input:focus{outline:none;border-color:var(--blue);background:#fff}
+
+  .att-btns{display:flex;gap:5px}
+  .att-btn{
+    padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;
+    border:1.5px solid var(--line);color:#7a8ba1;background:#fff;transition:.12s;
+  }
+  .att-btn.on[data-s="present"]{background:#e6f7f1;border-color:#12a67a;color:#0d7a5b}
+  .att-btn.on[data-s="late"]{background:#fdf3e2;border-color:#f2b134;color:#a9700f}
+  .att-btn.on[data-s="absent"]{background:#fdecec;border-color:#e5484d;color:#c23a3e}
+
+  .btn{
+    padding:10px 18px;border-radius:9px;font-size:13.5px;font-weight:600;
+    background:var(--navy);color:#fff;transition:.15s;
+  }
+  .btn:hover{background:var(--navy2)}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:#43566e}
+  .btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);
+    background:var(--navy);color:#fff;padding:12px 22px;border-radius:10px;font-size:13.5px;
+    font-weight:500;box-shadow:0 10px 30px rgba(11,37,69,.35);opacity:0;transition:.28s;z-index:999;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .avatar-sm{
+    width:32px;height:32px;border-radius:9px;background:#e8f1fb;color:var(--blue);
+    display:inline-grid;place-items:center;font-size:11.5px;font-weight:700;margin-right:10px;
+  }
+  .flex{display:flex;align-items:center}
+
+  @media(max-width:980px){
+    .login-wrap{grid-template-columns:1fr}
+    .login-brand{display:none}
+    .shell{grid-template-columns:1fr}
+    .sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:8px;padding:14px}
+    .side-brand{width:100%;padding-bottom:10px}
+    .nav{flex-direction:row;flex-wrap:wrap;display:flex;gap:6px}
+    .nav-item{padding:8px 12px;font-size:13px}
+    .side-foot{margin-top:0;border:none;padding-top:0;width:100%}
+    .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
+    .content{padding:20px 16px 50px}
+    .topbar{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   GORO SECONDARY SCHOOL — PORTAL ENGINE
+   ========================================================= */
+
+const STORE_KEY = 'goro_portal_v1';
+const CURRENCY = 'ETB';
+
+const $  = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pad = (n, l = 3) => String(n).padStart(l, '0');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const money = n => Number(n).toLocaleString('en-US');
+
+/* ---------------- STATIC CONFIG ---------------- */
+
+const SUBJECTS = [
+  { id:'SUB1', name:'English',                code:'ENG' },
+  { id:'SUB2', name:'Mathematics',            code:'MAT' },
+  { id:'SUB3', name:'Biology',                code:'BIO' },
+  { id:'SUB4', name:'Chemistry',              code:'CHE' },
+  { id:'SUB5', name:'Physics',                code:'PHY' },
+  { id:'SUB6', name:'Geography',              code:'GEO' },
+  { id:'SUB7', name:'History',                code:'HIS' },
+  { id:'SUB8', name:'Civics & Citizenship',   code:'CIV' },
+  { id:'SUB9', name:'Information Technology', code:'ICT' },
+];
+
+const TEACHER_SEED = [
+  { id:'TCH001', name:'Abebe Tesfaye',    subjectId:'SUB2' },
+  { id:'TCH002', name:'Marta Gebre',      subjectId:'SUB1' },
+  { id:'TCH003', name:'Yonas Alemu',      subjectId:'SUB3' },
+  { id:'TCH004', name:'Selam Bekele',     subjectId:'SUB4' },
+  { id:'TCH005', name:'Dawit Haile',      subjectId:'SUB5' },
+  { id:'TCH006', name:'Hana Mekonnen',    subjectId:'SUB6' },
+  { id:'TCH007', name:'Solomon Tadesse',  subjectId:'SUB7' },
+  { id:'TCH008', name:'Ruth Assefa',      subjectId:'SUB8' },
+  { id:'TCH009', name:'Kalkidan Desta',   subjectId:'SUB9' },
+];
+
+const CLASS_SEED = [
+  { id:'C9A',  name:'Grade 9A',  grade:9,  section:'A', homeroom:'TCH001' },
+  { id:'C9B',  name:'Grade 9B',  grade:9,  section:'B', homeroom:'TCH002' },
+  { id:'C10A', name:'Grade 10A', grade:10, section:'A', homeroom:'TCH003' },
+  { id:'C10B', name:'Grade 10B', grade:10, section:'B', homeroom:'TCH004' },
+  { id:'C11A', name:'Grade 11A', grade:11, section:'A', homeroom:'TCH005' },
+  { id:'C12A', name:'Grade 12A', grade:12, section:'A', homeroom:'TCH006' },
+];
+
+const FIRST = ['Aisha','Bontu','Chala','Desta','Ebisa','Firaol','Gadise','Hunde','Ibsa','Jifara',
+               'Kena','Lelise','Mulu','Nagasa','Oliyad','Roda','Sena','Tolosa','Umer','Wako'];
+const LAST  = ['Tesfaye','Bekele','Alemu','Haile','Mekonnen','Tadesse','Assefa','Gebre',
+               'Girma','Lemma','Negash','Regassa','Soboka','Tolera','Worku','Daba'];
+const PARENT_FIRST = ['Almaz','Dereje','Chaltu','Fikadu','Etenesh','Hailu','Genet','Jemal','Ishim','Tigist'];
+
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+const PERIODS = [
+  '08:00 – 08:45','08:50 – 09:35','09:45 – 10:30','10:35 – 11:20',
+  '11:30 – 12:15','13:30 – 14:15','14:20 – 15:05'
+];
+
+/* ---------------- SEED ---------------- */
+
+function lastSchoolDays(n) {
+  const out = [];
+  const d = new Date();
+  while (out.length < n) {
+    const wd = d.getDay();
+    if (wd !== 0 && wd !== 6) out.unshift(new Date(d));
+    d.setDate(d.getDate() - 1);
+  }
+  return out.map(x => x.toISOString().slice(0, 10));
+}
+
+function seedDB() {
+  const db = {
+    subjects: SUBJECTS,
+    classes: [], students: [], teachers: [], parents: [], users: [],
+    grades: [], attendance: [], assignments: [], submissions: [],
+    announcements: [], fees: [], timetable: {}
+  };
+
+  /* --- teachers --- */
+  db.teachers = TEACHER_SEED.map((t, i) => {
+    const [fn, ln] = t.name.split(' ');
+    const classIds = [];
+    for (let k = 0; k < 3; k++) {
+      const cid = CLASS_SEED[(i * 2 + k) % CLASS_SEED.length].id;
+      if (!classIds.includes(cid)) classIds.push(cid);
+    }
+    return {
+      ...t,
+      phone: '09' + rnd(10000000, 99999999),
+      email: `${fn.toLowerCase()}.${ln.toLowerCase()}@goro.edu.et`,
+      classIds
+    };
+  });
+
+  /* --- classes --- */
+  db.classes = CLASS_SEED.map(c => ({ ...c, studentIds: [] }));
+
+  /* --- students + parents --- */
+  let sn = 0;
+  CLASS_SEED.forEach((cls, ci) => {
+    for (let k = 0; k < 6; k++) {
+      sn++;
+      const sid = 'STU' + pad(sn);
+      const pid = 'PAR' + pad(sn);
+      const first = FIRST[(sn - 1) % FIRST.length];
+      const last  = LAST[((sn - 1) * 3) % LAST.length];
+      const pFirst = PARENT_FIRST[(sn * 7) % PARENT_FIRST.length];
+
+      db.students.push({
+        id: sid,
+        name: `${first} ${last}`,
+        gender: sn % 2 === 0 ? 'Female' : 'Male',
+        classId: cls.id,
+        parentId: pid,
+        rollNo: k + 1,
+        dob: `${2008 - ci}-0${rnd(1, 9)}-${pad(rnd(1, 28), 2)}`,
+        phone: '09' + rnd(10000000, 99999999),
+        joined: `${2021 + Math.floor(ci / 2)}-09-01`,
+        status: 'Active'
+      });
+
+      db.parents.push({
+        id: pid,
+        name: `${pFirst} ${last}`,
+        studentId: sid,
+        relation: sn % 2 === 0 ? 'Mother' : 'Father',
+        phone: '09' + rnd(10000000, 99999999),
+        email: `${pFirst.toLowerCase()}.${last.toLowerCase()}@example.com`
+      });
+
+      db.classes.find(c => c.id === cls.id).studentIds.push(sid);
+    }
+  });
+
+  /* --- grades (2 terms × 9 subjects) --- */
+  db.students.forEach(s => {
+    const ability = rnd(58, 90);
+    SUBJECTS.forEach(sub => {
+      const subjectBias = rnd(-9, 9);
+      ['Term 1', 'Term 2'].forEach(term => {
+        db.grades.push({
+          id: `G-${s.id}-${sub.id}-${term}`,
+          studentId: s.id,
+          subjectId: sub.id,
+          term,
+          score: clamp(ability + subjectBias + rnd(-7, 7), 32, 99)
+        });
+      });
+    });
+  });
+
+  /* --- attendance (last 20 school days) --- */
+  const days = lastSchoolDays(20);
+  db.students.forEach(s => {
+    days.forEach(d => {
+      const r = Math.random();
+      const status = r < 0.86 ? 'present' : r < 0.95 ? 'late' : 'absent';
+      db.attendance.push({ studentId: s.id, date: d, status });
+    });
+  });
+
+  /* --- timetable --- */
+  CLASS_SEED.forEach(c => {
+    db.timetable[c.id] = {};
+    DAYS.forEach((day, di) => {
+      db.timetable[c.id][day] = PERIODS.map((_, pi) =>
+        SUBJECTS[(di * 3 + pi) % SUBJECTS.length].id
+      );
+    });
+  });
+
+  /* --- assignments --- */
+  const aTitles = [
+    ['Quadratic Equations — Practice Set', 'SUB2', 'Solve problems 1–20 in Chapter 4. Show all working.'],
+    ['Essay: My Community', 'SUB1', 'Write a 500-word descriptive essay about your neighbourhood.'],
+    ['Cell Structure Diagram', 'SUB3', 'Draw and label a plant and animal cell.'],
+    ['Acids & Bases Lab Report', 'SUB4', 'Complete the titration lab report with observations.'],
+    ['Newton\'s Laws Worksheet', 'SUB5', 'Answer all questions in the worksheet handed out in class.'],
+    ['Climate Map Exercise', 'SUB6', 'Colour and label the climate zones of Ethiopia.'],
+    ['The Battle of Adwa — Summary', 'SUB7', 'Write a one-page summary with three key causes.'],
+    ['Rights & Responsibilities', 'SUB8', 'List five rights and five responsibilities of a citizen.'],
+    ['Spreadsheet Basics', 'SUB9', 'Create a budget spreadsheet using formulas.']
+  ];
+  db.classes.forEach((cls, ci) => {
+    for (let i = 0; i < 3; i++) {
+      const item = aTitles[(ci * 3 + i) % aTitles.length];
+      const teacher = db.teachers.find(t => t.subjectId === item[1]);
+      const due = new Date();
+      due.setDate(due.getDate() + rnd(2, 18));
+      db.assignments.push({
+        id: 'ASG' + pad(db.assignments.length + 1),
+        title: item[0],
+        subjectId: item[1],
+        classId: cls.id,
+        teacherId: teacher ? teacher.id : 'TCH001',
+        description: item[2],
+        dueDate: due.toISOString().slice(0, 10),
+        posted: todayISO()
+      });
+    }
+  });
+
+  /* --- fees --- */
+  db.students.forEach(s => {
+    ['Term 1', 'Term 2'].forEach((term, i) => {
+      const amount = 2500;
+      let paid = 0;
+      const r = Math.random();
+      if (i === 0) paid = r < 0.72 ? 2500 : r < 0.92 ? 1250 : 0;
+      else paid = r < 0.45 ? 2500 : r < 0.78 ? 1500 : 0;
+      db.fees.push({
+        id: `F-${s.id}-${i}`,
+        studentId: s.id,
+        term,
+        amount,
+        paid,
+        dueDate: i === 0 ? '2025-11-30' : '2026-03-30'
+      });
+    });
+  });
+
+  /* --- announcements --- */
+  db.announcements = [
+    { id:'ANN1', title:'Welcome to the 2025/26 Academic Year', audience:'all', author:'Administration',
+      date: todayISO(),
+      body:'Goro Secondary School welcomes all students, teachers and parents to the new academic year. Classes begin Monday at 8:00 AM. Please ensure all registration documents are submitted to the office.' },
+    { id:'ANN2', title:'Parent–Teacher Meeting — 15th', audience:'parents', author:'Administration',
+      date: todayISO(),
+      body:'All parents and guardians are invited to the termly parent–teacher meeting in the school hall. Discussions will cover academic progress, attendance and the upcoming mid-term examinations.' },
+    { id:'ANN3', title:'Mid-Term Examination Timetable Released', audience:'students', author:'Examination Office',
+      date: todayISO(),
+      body:'The mid-term examination timetable is now available. Examinations begin in two weeks. Students must bring their student ID cards to every exam session.' },
+    { id:'ANN4', title:'Staff Meeting — Wednesday 3:30 PM', audience:'teachers', author:'Administration',
+      date: todayISO(),
+      body:'A mandatory staff meeting will be held in the staff room to review term progress, grade submission deadlines and upcoming school events.' },
+    { id:'ANN5', title:'Science Fair Registration Open', audience:'all', author:'Science Department',
+      date: todayISO(),
+      body:'Registration for the annual Goro Science Fair is now open. Teams of two to four students may register with their science teacher. Prizes will be awarded for the best projects.' }
+  ];
+
+  /* --- users --- */
+  db.users.push({ id:'ADM001', username:'admin', password:'admin123', role:'admin', name:'Goro Administration', refId:'ADM001' });
+
+  db.students.forEach(s => db.users.push({
+    id: 'U' + s.id, username: s.id.toLowerCase(), password: '1234',
+    role: 'student', name: s.name, refId: s.id
+  }));
+
+  db.teachers.forEach(t => db.users.push({
+    id: 'U' + t.id, username: t.id.toLowerCase(), password: '1234',
+    role: 'teacher', name: t.name, refId: t.id
+  }));
+
+  db.parents.forEach(p => db.users.push({
+    id: 'U' + p.id, username: p.id.toLowerCase(), password: '1234',
+    role: 'parent', name: p.name, refId: p.id
+  }));
+
+  return db;
+}
+
+/* ---------------- STORE ---------------- */
+
+let db;
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.students && parsed.students.length) return parsed;
+    }
+  } catch (e) { /* ignore */ }
+  const fresh = seedDB();
+  localStorage.setItem(STORE_KEY, JSON.stringify(fresh));
+  return fresh;
+}
+function saveDB() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch (e) {}
+}
+
+/* ---------------- HELPERS ---------------- */
+
+function gradeInfo(s) {
+  if (s >= 90) return { letter:'A', point:4, cls:'p-a' };
+  if (s >= 80) return { letter:'B', point:3, cls:'p-b' };
+  if (s >= 70) return { letter:'C', point:2, cls:'p-c' };
+  if (s >= 60) return { letter:'D', point:1, cls:'p-d' };
+  return { letter:'F', point:0, cls:'p-f' };
+}
+
+const avg = arr => arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length : 0;
+
+function studentGrades(sid, term) {
+  return db.grades.filter(g => g.studentId === sid && (!term || g.term === term));
+}
+function studentOverall(sid) {
+  const g = studentGrades(sid);
+  if (!g.length) return 0;
+  return avg(g.map(x => x.score));
+}
+function studentGPA(sid) {
+  const g = studentGrades(sid);
+  if (!g.length) return 0;
+  const pts = g.map(x => gradeInfo(x.score).point);
+  return avg(pts);
+}
+function studentAttendance(sid) {
+  const recs = db.attendance.filter(a => a.studentId === sid);
+  const present = recs.filter(a => a.status === 'present').length;
+  const late    = recs.filter(a => a.status === 'late').length;
+  const absent  = recs.filter(a => a.status === 'absent').length;
+  const total   = recs.length;
+  return { present, late, absent, total, rate: total ? ((present + late) / total) * 100 : 0 };
+}
+function studentFees(sid) {
+  const f = db.fees.filter(x => x.studentId === sid);
+  const billed = f.reduce((s, x) => s + x.amount, 0);
+  const paid   = f.reduce((s, x) => s + x.paid, 0);
+  return { billed, paid, balance: billed - paid, records: f };
+}
+function classAverage(cid) {
+  const ids = db.students.filter(s => s.classId === cid).map(s => s.id);
+  const scores = db.grades.filter(g => ids.includes(g.studentId)).map(g => g.score);
+  return avg(scores);
+}
+function initials(name) {
+  return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+}
+function subjectName(id) {
+  const s = db.subjects.find(x => x.id === id);
+  return s ? s.name : '—';
+}
+function teacherName(id) {
+  const t = db.teachers.find(x => x.id === id);
+  return t ? t.name : '—';
+}
+function className(id) {
+  const c = db.classes.find(x => x.id === id);
+  return c ? c.name : '—';
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ---------------- NAVIGATION ---------------- */
+
+const NAV = {
+  student: [
+    { id:'dashboard',     label:'Dashboard',     icon:'▦' },
+    { id:'grades',        label:'My Grades',     icon:'★' },
+    { id:'attendance',    label:'Attendance',    icon:'✓' },
+    { id:'timetable',     label:'Timetable',     icon:'▤' },
+    { id:'assignments',   label:'Assignments',   icon:'✎' },
+    { id:'fees',          label:'Fees',          icon:'₴' },
+    { id:'announcements', label:'Announcements', icon:'⚑' },
+  ],
+  teacher: [
+    { id:'dashboard',     label:'Dashboard',     icon:'▦' },
+    { id:'classes',       label:'My Classes',    icon:'◫' },
+    { id:'gradebook',     label:'Gradebook',     icon:'★' },
+    { id:'attendance',    label:'Attendance',    icon:'✓' },
+    { id:'assignments',   label:'Assignments',   icon:'✎' },
+    { id:'announcements', label:'Announcements', icon:'⚑' },
+  ],
+  admin: [
+    { id:'dashboard',     label:'Dashboard',     icon:'▦' },
+    { id:'students',      label:'Students',      icon:'◉' },
+    { id:'teachers',      label:'Teachers',      icon:'◈' },
+    { id:'classes',       label:'Classes',       icon:'◫' },
+    { id:'fees',          label:'Fees',          icon:'₴' },
+    { id:'analytics',     label:'Analytics',     icon:'◔' },
+    { id:'announcements', label:'Announcements', icon:'⚑' },
+  ],
+  parent: [
+    { id:'dashboard',     label:'Dashboard',     icon:'▦' },
+    { id:'child',         label:'My Child',      icon:'◉' },
+    { id:'grades',        label:'Grades',        icon:'★' },
+    { id:'attendance',    label:'Attendance',    icon:'✓' },
+    { id:'fees',          label:'Fees',          icon:'₴' },
+    { id:'announcements', label:'Announcements', icon:'⚑' },
+  ]
+};
+
+/* ---------------- STATE ---------------- */
+
+const state = {
+  user: null,
+  view: 'dashboard',
+  gbClass: null,
+  gbSubject: null,
+  attClass: null,
+  attDate: todayISO(),
+  pending: {}
+};
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+function renderLogin() {
+  document.getElementById('app').innerHTML = `
+    <div class="login-wrap">
+      <div class="login-brand">
+        <div class="logo">GSS</div>
+        <h1>Goro Secondary<br/>School</h1>
+        <p class="sub">The official school portal connecting students, teachers, parents and administration in one place.</p>
+        <ul class="features">
+          <li><span class="dot">✓</span><span>Students track grades, attendance, timetables and assignments</span></li>
+          <li><span class="dot">✓</span><span>Teachers manage class rosters, gradebooks and attendance</span></li>
+          <li><span class="dot">✓</span><span>Parents follow their child's academic progress and fees</span></li>
+          <li><span class="dot">✓</span><span>Administrators oversee enrolment, finance and announcements</span></li>
+        </ul>
+        <div class="brand-footer">© ${new Date().getFullYear()} Goro Secondary School · All rights reserved</div>
+      </div>
+
+      <div class="login-form">
+        <h2>Sign in to the portal</h2>
+        <p class="hint">Enter your school-issued username and password.</p>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="e.g. stu001" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="••••••••" required />
+          </div>
+          <button class="btn-primary" type="submit">Sign in</button>
+          <div class="error" id="loginError"></div>
+        </form>
+
+        <div class="demo">
+          <h4>Demo accounts</h4>
+          <div class="demo-grid">
+            <button class="demo-btn" data-action="demo-login" data-u="stu001" data-p="1234">
+              <b>Student</b><span>stu001 / 1234</span>
+            </button>
+            <button class="demo-btn" data-action="demo-login" data-u="tch001" data-p="1234">
+              <b>Teacher</b><span>tch001 / 1234</span>
+            </button>
+            <button class="demo-btn" data-action="demo-login" data-u="par001" data-p="1234">
+              <b>Parent</b><span>par001 / 1234</span>
+            </button>
+            <button class="demo-btn" data-action="demo-login" data-u="admin" data-p="admin123">
+              <b>Administrator</b><span>admin / admin123</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  $('#loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    attemptLogin($('#username').value.trim(), $('#password').value);
+  });
+}
+
+function attemptLogin(username, password) {
+  const u = db.users.find(x => x.username.toLowerCase() === username.toLowerCase() && x.password === password);
+  if (!u) {
+    $('#loginError').textContent = 'Invalid username or password. Please try again.';
+    return;
+  }
+  state.user = u;
+  state.view = 'dashboard';
+  state.gbClass = null; state.gbSubject = null; state.attClass = null;
+  renderShell();
+}
+
+function logout() {
+  state.user = null;
+  state.view = 'dashboard';
+  renderLogin();
+}
+
+/* =========================================================
+   SHELL
+   ========================================================= */
+
+function renderShell() {
+  const u = state.user;
+  const nav = NAV[u.role];
+
+  document.getElementById('app').innerHTML = `
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="side-brand">
+          <div class="logo">GSS</div>
+          <div class="nm">Goro Secondary<small>School Portal</small></div>
+        </div>
+
+        <nav class="nav">
+          ${nav.map(n => `
+            <button class="nav-item ${state.view === n.id ? 'active' : ''}" data-action="nav" data-view="${n.id}">
+              <span class="ic">${n.icon}</span>${esc(n.label)}
+            </button>
+          `).join('')}
+        </nav>
+
+        <div class="side-foot">
+          <button class="logout" data-action="logout"><span class="ic">⎋</span>Sign out</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h2 id="pageTitle"></h2>
+          <div class="user-chip">
+            <div class="meta">
+              <b>${esc(u.name)}</b>
+              <span>${esc(u.role)}</span>
+            </div>
+            <div class="av">${esc(initials(u.name))}</div>
+          </div>
+        </header>
+        <div class="content" id="content"></div>
+      </main>
+    </div>
+  `;
+
+  renderContent();
+}
+
+function setTitle(t) {
+  const el = $('#pageTitle');
+  if (el) el.textContent = t;
+}
+
+function renderContent() {
+  const role = state.user.role;
+  const map = {
+    student: {
+      dashboard: viewStudentDashboard, grades: viewStudentGrades,
+      attendance: viewStudentAttendance, timetable: viewStudentTimetable,
+      assignments: viewStudentAssignments, fees: viewStudentFees,
+      announcements: viewAnnouncements
+    },
+    teacher: {
+      dashboard: viewTeacherDashboard, classes: viewTeacherClasses,
+      gradebook: viewTeacherGradebook, attendance: viewTeacherAttendance,
+      assignments: viewTeacherAssignments, announcements: viewAnnouncements
+    },
+    admin: {
+      dashboard: viewAdminDashboard, students: viewAdminStudents,
+      teachers: viewAdminTeachers, classes: viewAdminClasses,
+      fees: viewAdminFees, analytics: viewAdminAnalytics,
+      announcements: viewAnnouncements
+    },
+    parent: {
+      dashboard: viewParentDashboard, child: viewParentChild,
+      grades: viewParentGrades, attendance: viewParentAttendance,
+      fees: viewParentFees, announcements: viewAnnouncements
+    }
+  };
+  const fn = (map[role] && map[role][state.view]) || map[role].dashboard;
+  const out = fn();
+  $('#content').innerHTML = typeof out === 'string' ? out : out.html;
+  if (out && out.after) out.after();
+}
+
+/* =========================================================
+   SHARED VIEW: ANNOUNCEMENTS
+   ========================================================= */
+
+function viewAnnouncements() {
+  setTitle('Announcements');
+  const role = state.user.role;
+  const audienceFor = { student: 'students', teacher: 'teachers', parent: 'parents', admin: 'all' }[role];
+
+  const list = db.announcements
+    .filter(a => a.audience === 'all' || a.audience === audienceFor || role === 'admin')
+    .slice()
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+  const adminForm = role === 'admin' ? `
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-head"><h4>Post a new announcement</h4></div>
+      <div class="card-body">
+        <div class="field">
+          <label>Title</label>
+          <input id="annTitle" class="date-input" style="width:100%" placeholder="Announcement title" />
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea id="annBody" class="date-input" style="width:100%;min-height:90px;padding:12px" placeholder="Write the announcement..."></textarea>
+        </div>
+        <div class="select-row" style="margin-bottom:14px">
+          <select id="annAudience">
+            <option value="all">Everyone</option>
+            <option value="students">Students</option>
+            <option value="teachers">Teachers</option>
+            <option value="parents">Parents</option>
+          </select>
+        </div>
+        <button class="btn" data-action="add-announcement">Publish announcement</button>
+      </div>
+    </div>
+  ` : '';
+
+  return `
+    <div class="page-head">
+      <h3>Announcements</h3>
+      <p>Official notices from Goro Secondary School administration.</p>
+    </div>
+    ${adminForm}
+    <div class="card">
+      <div class="card-head">
+        <h4>Latest notices</h4>
+        <span class="tag">${list.length} total</span>
+      </div>
+      <div class="card-body tight">
+        ${list.length ? list.map(a => `
+          <div class="ann">
+            <h5>${esc(a.title)}</h5>
+            <p>${esc(a.body)}</p>
+            <div class="meta">${esc(a.author)} · ${fmtDate(a.date)} · ${esc(a.audience === 'all' ? 'Everyone' : a.audience)}</div>
+          </div>
+        `).join('') : '<div class="empty">No announcements yet.</div>'}
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   STUDENT VIEWS
+   ========================================================= */
+
+function viewStudentDashboard() {
+  setTitle('Dashboard');
+  const sid = state.user.refId;
+  const s = db.students.find(x => x.id === sid);
+  const overall = studentOverall(sid);
+  const gpa = studentGPA(sid);
+  const att = studentAttendance(sid);
+  const fees = studentFees(sid);
+  const gi = gradeInfo(overall);
+
+  const recent = studentGrades(sid).slice().sort((a, b) => b.score - a.score).slice(0, 6);
+
+  const upcoming = db.assignments
+    .filter(a => a.classId === s.classId)
+    .slice()
+    .sort((a, b) => (a.dueDate > b.dueDate ? 1 : -1))
+    .slice(0, 4);
+
+  return `
+    <div class="page-head">
+      <h3>Welcome back, ${esc(s.name.split(' ')[0])} 👋</h3>
+      <p>${esc(className(s.classId))} · Roll No. ${pad(s.rollNo, 2)} · Student ID ${esc(s.id)}</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="stat ${overall >= 80 ? 'g' : overall >= 60 ? '' : 'r'}">
+        <div class="lbl">Overall Average</div>
+        <div class="val">${overall.toFixed(1)}%</div>
+        <div class="sub">Grade ${gi.letter}</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">GPA</div>
+        <div class="val">${gpa.toFixed(2)}</div>
+        <div class="sub">out of 4.00</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Attendance</div>
+        <div class="val">${att.rate.toFixed(0)}%</div>
+        <div class="sub">${att.present} present · ${att.absent} absent</div>
+      </div>
+      <div class="stat ${fees.balance > 0 ? 'r' : 'g'}">
+        <div class="lbl">Fee Balance</div>
+        <div class="val">${money(fees.balance)}</div>
+        <div class="sub">${CURRENCY} outstanding</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h4>Top subject results</h4>
+          <span class="tag">Term 1 &amp; 2</span>
+        </div>
+        <div class="card-body tight">
+          <table>
+            <thead><tr><th>Subject</th><th>Score</th><th>Grade</th></tr></thead>
+            <tbody>
+              ${recent.map(g => {
+                const gi2 = gradeInfo(g.score);
+                return `<tr>
+                  <td>${esc(subjectName(g.subjectId))}</td>
+                  <td><b>${g.score}%</b></td>
+                  <td><span class="pill ${gi2.cls}">${gi2.letter}</span></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h4>Upcoming assignments</h4>
+          <span class="tag">${upcoming.length} due</span>
+        </div>
+        <div class="card-body tight">
+          ${upcoming.length ? upcoming.map(a => `
+            <div class="ann">
+              <h5>${esc(a.title)}</h5>
+              <p>${esc(a.description)}</p>
+              <div class="meta">${esc(subjectName(a.subjectId))} · Due ${fmtDate(a.dueDate)}</div>
+            </div>
+          `).join('') : '<div class="empty">Nothing due right now 🎉</div>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function viewStudentGrades() {
+  setTitle('My Grades');
+  const sid = state.user.refId;
+  const terms = ['Term 1', 'Term 2'];
+
+  const rows = db.subjects.map(sub => {
+    const t1 = db.grades.find(g => g.studentId === sid && g.subjectId === sub.id && g.term === 'Term 1');
+    const t2 = db.grades.find(g => g.studentId === sid && g.subjectId === sub.id && g.term === 'Term 2');
+    const scores = [t1, t2].filter(Boolean).map(x => x.score);
+    const mean = avg(scores);
+    const gi = gradeInfo(mean);
+    return { sub, t1, t2, mean, gi };
+  });
+
+  const overall = studentOverall(sid);
+  const gpa = studentGPA(sid);
+
+  return `
+    <div class="page-head">
+      <h3>My Grades</h3>
+      <p>Continuous assessment results across both terms.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:22px">
+      <div class="stat ${overall >= 80 ? 'g' : ''}">
+        <div class="lbl">Overall Average</div>
+        <div class="val">${overall.toFixed(1)}%</div>
+        <div class="sub">All subjects</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">GPA</div>
+        <div class="val">${gpa.toFixed(2)}</div>
+        <div class="sub">4.00 scale</div>
+      </div>
+      <div class="stat">
+        <div class="lbl">Best Subject</div>
+        <div class="val" style="font-size:18px">${esc(rows.slice().sort((a, b) => b.mean - a.mean)[0].sub.name)}</div>
+        <div class="sub">Highest average</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Subject results</h4>
+        <span class="tag">${rows.length} subjects</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead>
+            <tr><th>Subject</th><th>Term 1</th><th>Term 2</th><th>Average</th><th>Grade</th><th>Points</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td><b>${esc(r.sub.name)}</b><br/><span style="font-size:11.5px;color:var(--muted)">${esc(r.sub.code)}</span></td>
+                <td>${r.t1 ? r.t1.score + '%' : '—'}</td>
+                <td>${r.t2 ? r.t2.score + '%' : '—'}</td>
+                <td><b>${r.mean.toFixed(1)}%</b></td>
+                <td><span class="pill ${r.gi.cls}">${r.gi.letter}</span></td>
+                <td>${r.gi.point.toFixed(1)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewStudentAttendance() {
+  setTitle('Attendance');
+  const sid = state.user.refId;
+  const a = studentAttendance(sid);
+  const recs = db.attendance.filter(x => x.studentId === sid).slice().reverse();
+
+  return `
+    <div class="page-head">
+      <h3>Attendance Record</h3>
+      <p>Your daily attendance for the current period.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="stat g">
+        <div class="lbl">Attendance Rate</div>
+        <div class="val">${a.rate.toFixed(1)}%</div>
+        <div class="sub">${a.total} school days</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Present</div>
+        <div class="val">${a.present}</div>
+        <div class="sub">days</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">Late</div>
+        <div class="val">${a.late}</div>
+        <div class="sub">days</div>
+      </div>
+      <div class="stat r">
+        <div class="lbl">Absent</div>
+        <div class="val">${a.absent}</div>
+        <div class="sub">days</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Daily log</h4>
+        <span class="tag">Most recent first</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead><tr><th>Date</th><th>Day</th><th>Status</th></tr></thead>
+          <tbody>
+            ${recs.slice(0, 20).map(r => {
+              const d = new Date(r.date + 'T00:00:00');
+              const cls = r.status === 'present' ? 'p-ok' : r.status === 'late' ? 'p-late' : 'p-abs';
+              return `<tr>
+                <td>${fmtDate(r.date)}</td>
+                <td>${d.toLocaleDateString('en-GB', { weekday: 'long' })}</td>
+                <td><span class="pill ${cls}">${r.status}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewStudentTimetable() {
+  setTitle('Timetable');
+  const s = db.students.find(x => x.id === state.user.refId);
+  const tt = db.timetable[s.classId];
+
+  return `
+    <div class="page-head">
+      <h3>Class Timetable</h3>
+      <p>${esc(className(s.classId))} · Weekly schedule</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Weekly schedule</h4>
+        <span class="tag">${DAYS.length} days · ${PERIODS.length} periods</span>
+      </div>
+      <div class="card-body tight" style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Period</th>
+              ${DAYS.map(d => `<th>${d}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${PERIODS.map((p, pi) => `
+              <tr>
+                <td style="white-space:nowrap;font-size:12px;color:var(--muted)"><b>${pi + 1}</b><br/>${p}</td>
+                ${DAYS.map(d => {
+                  const subId = tt[d][pi];
+                  return `<td style="font-size:12.5px">${esc(subjectName(subId))}</td>`;
+                }).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewStudentAssignments() {
+  setTitle('Assignments');
+  const s = db.students.find(x => x.id === state.user.refId);
+  const list = db.assignments
+    .filter(a => a.classId === s.classId)
+    .slice()
+    .sort((a, b) => (a.dueDate > b.dueDate ? 1 : -1));
+
+  return `
+    <div class="page-head">
+      <h3>Assignments</h3>
+      <p>Homework and projects set for ${esc(className(s.classId))}.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>All assignments</h4>
+        <span class="tag">${list.length} items</span>
+      </div>
+      <div class="card-body tight">
+        ${list.length ? list.map(a => `
+          <div class="ann">
+            <h5>${esc(a.title)}</h5>
+            <p>${esc(a.description)}</p>
+            <div class="meta">
+              ${esc(subjectName(a.subjectId))} · ${esc(teacherName(a.teacherId))} · Due ${fmtDate(a.dueDate)}
+            </div>
+          </div>
+        `).join('') : '<div class="empty">No assignments posted yet.</div>'}
+      </div>
+    </div>
+  `;
+}
+
+function viewStudentFees() {
+  setTitle('Fees');
+  const f = studentFees(state.user.refId);
+
+  return `
+    <div class="page-head">
+      <h3>Fee Statement</h3>
+      <p>School fees and payment status.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:22px">
+      <div class="stat">
+        <div class="lbl">Total Billed</div>
+        <div class="val">${money(f.billed)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Total Paid</div>
+        <div class="val">${money(f.paid)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+      <div class="stat ${f.balance > 0 ? 'r' : 'g'}">
+        <div class="lbl">Outstanding</div>
+        <div class="val">${money(f.balance)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Payment records</h4>
+        <span class="tag">${f.records.length} terms</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead><tr><th>Term</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Due Date</th><th>Status</th></tr></thead>
+          <tbody>
+            ${f.records.map(r => {
+              const bal = r.amount - r.paid;
+              const st = bal <= 0 ? ['p-ok', 'Paid'] : r.paid > 0 ? ['p-late', 'Partial'] : ['p-abs', 'Unpaid'];
+              return `<tr>
+                <td><b>${esc(r.term)}</b></td>
+                <td>${money(r.amount)} ${CURRENCY}</td>
+                <td>${money(r.paid)} ${CURRENCY}</td>
+                <td>${money(bal)} ${CURRENCY}</td>
+                <td>${fmtDate(r.dueDate)}</td>
+                <td><span class="pill ${st[0]}">${st[1]}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   TEACHER VIEWS
+   ========================================================= */
+
+function viewTeacherDashboard() {
+  setTitle('Dashboard');
+  const t = db.teachers.find(x => x.id === state.user.refId);
+  const myClasses = t.classIds.map(cid => db.classes.find(c => c.id === cid)).filter(Boolean);
+  const totalStudents = myClasses.reduce((s, c) => s + c.studentIds.length, 0);
+  const myAssignments = db.assignments.filter(a => a.teacherId === t.id);
+
+  const avgOfClasses = avg(myClasses.map(c => classAverage(c.id)));
+
+  return `
+    <div class="page-head">
+      <h3>Welcome, ${esc(t.name)} 👋</h3>
+      <p>${esc(subjectName(t.subjectId))} · ${myClasses.length} classes · ${esc(t.email)}</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="stat">
+        <div class="lbl">My Classes</div>
+        <div class="val">${myClasses.length}</div>
+        <div class="sub">assigned</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Students</div>
+        <div class="val">${totalStudents}</div>
+        <div class="sub">across all classes</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">Assignments</div>
+        <div class="val">${myAssignments.length}</div>
+        <div class="sub">posted</div>
+      </div>
+      <div class="stat">
+        <div class="lbl">Avg Class Score</div>
+        <div class="val">${avgOfClasses.toFixed(1)}%</div>
+        <div class="sub">all subjects</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>My classes</h4>
+        <span class="tag">${myClasses.length} total</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead><tr><th>Class</th><th>Students</th><th>Average</th><th>Homeroom</th></tr></thead>
+          <tbody>
+            ${myClasses.map(c => {
+              const ca = classAverage(c.id);
+              return `<tr>
+                <td><b>${esc(c.name)}</b></td>
+                <td>${c.studentIds.length}</td>
+                <td><b>${ca.toFixed(1)}%</b></td>
+                <td>${esc(teacherName(c.homeroom))}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewTeacherClasses() {
+  setTitle('My Classes');
+  const t = db.teachers.find(x => x.id === state.user.refId);
+  const myClasses = t.classIds.map(cid => db.classes.find(c => c.id === cid)).filter(Boolean);
+
+  return `
+    <div class="page-head">
+      <h3>My Classes</h3>
+      <p>Class rosters for ${esc(subjectName(t.subjectId))}.</p>
+    </div>
+
+    ${myClasses.map(c => {
+      const students = c.studentIds.map(sid => db.students.find(s => s.id === sid)).filter(Boolean);
+      return `
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head">
+            <h4>${esc(c.name)}</h4>
+            <span class="tag">${students.length} students</span>
+          </div>
+          <div class="card-body tight">
+            <table>
+              <thead><tr><th>#</th><th>Student</th><th>ID</th><th>Average</th><th>Grade</th></tr></thead>
+              <tbody>
+                ${students.map((s, i) => {
+                  const o = studentOverall(s.id);
+                  const gi = gradeInfo(o);
+                  return `<tr>
+                    <td>${i + 1}</td>
+                    <td><span class="avatar-sm">${esc(initials(s.name))}</span>${esc(s.name)}</td>
+                    <td style="font-family:ui-monospace,monospace;font-size:12.5px">${esc(s.id)}</td>
+                    <td><b>${o.toFixed(1)}%</b></td>
+                    <td><span class="pill ${gi.cls}">${gi.letter}</span></td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+function viewTeacherGradebook() {
+  setTitle('Gradebook');
+  const t = db.teachers.find(x => x.id === state.user.refId);
+  const myClasses = t.classIds.map(cid => db.classes.find(c => c.id === cid)).filter(Boolean);
+
+  if (!state.gbClass || !t.classIds.includes(state.gbClass)) state.gbClass = myClasses[0].id;
+  if (!state.gbSubject) state.gbSubject = t.subjectId;
+
+  const students = db.classes.find(c => c.id === state.gbClass).studentIds
+    .map(sid => db.students.find(s => s.id === sid)).filter(Boolean);
+
+  const rows = students.map(s => {
+    const t1 = db.grades.find(g => g.studentId === s.id && g.subjectId === state.gbSubject && g.term === 'Term 1');
+    const t2 = db.grades.find(g => g.studentId === s.id && g.subjectId === state.gbSubject && g.term === 'Term 2');
+    const mean = avg([t1, t2].filter(Boolean).map(x => x.score));
+    return { s, t1, t2, mean, gi: gradeInfo(mean) };
+  });
+
+  return `
+    <div class="page-head">
+      <h3>Gradebook</h3>
+      <p>Enter and update student scores. Changes are saved to the portal.</p>
+    </div>
+
+    <div class="select-row">
+      <select data-change="gb-class">
+        ${myClasses.map(c => `<option value="${c.id}" ${c.id === state.gbClass ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+      </select>
+      <select data-change="gb-subject">
+        ${db.subjects.map(sub => `<option value="${sub.id}" ${sub.id === state.gbSubject ? 'selected' : ''}>${esc(sub.name)}</option>`).join('')}
+      </select>
+      <button class="btn" data-action="save-gradebook">Save changes</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>${esc(className(state.gbClass))} — ${esc(subjectName(state.gbSubject))}</h4>
+        <span class="tag">${rows.length} students</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Student</th><th>Term 1</th><th>Term 2</th><th>Average</th><th>Grade</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td><span class="avatar-sm">${esc(initials(r.s.name))}</span>${esc(r.s.name)}</td>
+                <td><input class="score-input" type="number" min="0" max="100" value="${r.t1 ? r.t1.score : ''}" data-score="1" data-student="${r.s.id}" /></td>
+                <td><input class="score-input" type="number" min="0" max="100" value="${r.t2 ? r.t2.score : ''}" data-score="2" data-student="${r.s.id}" /></td>
+                <td><b>${r.mean.toFixed(1)}%</b></td>
+                <td><span class="pill ${r.gi.cls}">${r.gi.letter}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewTeacherAttendance() {
+  setTitle('Attendance');
+  const t = db.teachers.find(x => x.id === state.user.refId);
+  const myClasses = t.classIds.map(cid => db.classes.find(c => c.id === cid)).filter(Boolean);
+
+  if (!state.attClass || !t.classIds.includes(state.attClass)) state.attClass = myClasses[0].id;
+  if (!state.attDate) state.attDate = todayISO();
+
+  const students = db.classes.find(c => c.id === state.attClass).studentIds
+    .map(sid => db.students.find(s => s.id === sid)).filter(Boolean);
+
+  students.forEach(s => {
+    if (!state.pending[s.id]) {
+      const rec = db.attendance.find(a => a.studentId === s.id && a.date === state.attDate);
+      state.pending[s.id] = rec ? rec.status : 'present';
+    }
+  });
+
+  return `
+    <div class="page-head">
+      <h3>Mark Attendance</h3>
+      <p>Select a class and date, then mark each student.</p>
+    </div>
+
+    <div class="select-row">
+      <select data-change="att-class">
+        ${myClasses.map(c => `<option value="${c.id}" ${c.id === state.attClass ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+      </select>
+      <input class="date-input" type="date" value="${state.attDate}" data-change="att-date" />
+      <button class="btn" data-action="save-attendance">Save attendance</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>${esc(className(state.attClass))} — ${fmtDate(state.attDate)}</h4>
+        <span class="tag">${students.length} students</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead><tr><th>#</th><th>Student</th><th>Status</th></tr></thead>
+          <tbody>
+            ${students.map((s, i) => {
+              const st = state.pending[s.id] || 'present';
+              return `<tr>
+                <td>${i + 1}</td>
+                <td><span class="avatar-sm">${esc(initials(s.name))}</span>${esc(s.name)}</td>
+                <td>
+                  <div class="att-btns">
+                    <button class="att-btn ${st === 'present' ? 'on' : ''}" data-s="present" data-action="set-att" data-student="${s.id}">Present</button>
+                    <button class="att-btn ${st === 'late' ? 'on' : ''}" data-s="late" data-action="set-att" data-student="${s.id}">Late</button>
+                    <button class="att-btn ${st === 'absent' ? 'on' : ''}" data-s="absent" data-action="set-att" data-student="${s.id}">Absent</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewTeacherAssignments() {
+  setTitle('Assignments');
+  const t = db.teachers.find(x => x.id === state.user.refId);
+  const list = db.assignments.filter(a => a.teacherId === t.id)
+    .slice().sort((a, b) => (a.dueDate > b.dueDate ? 1 : -1));
+
+  return `
+    <div class="page-head">
+      <h3>My Assignments</h3>
+      <p>Assignments you have posted to your classes.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Posted assignments</h4>
+        <span class="tag">${list.length} items</span>
+      </div>
+      <div class="card-body tight">
+        ${list.length ? list.map(a => `
+          <div class="ann">
+            <h5>${esc(a.title)}</h5>
+            <p>${esc(a.description)}</p>
+            <div class="meta">${esc(className(a.classId))} · ${esc(subjectName(a.subjectId))} · Due ${fmtDate(a.dueDate)}</div>
+          </div>
+        `).join('') : '<div class="empty">You have not posted any assignments yet.</div>'}
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   ADMIN VIEWS
+   ========================================================= */
+
+function viewAdminDashboard() {
+  setTitle('Dashboard');
+  const totalStudents = db.students.length;
+  const totalTeachers = db.teachers.length;
+  const totalClasses = db.classes.length;
+
+  const billed = db.fees.reduce((s, f) => s + f.amount, 0);
+  const paid = db.fees.reduce((s, f) => s + f.paid, 0);
+  const collection = billed ? (paid / billed) * 100 : 0;
+
+  const byGrade = [9, 10, 11, 12].map(g => {
+    const ids = db.students.filter(s => {
+      const c = db.classes.find(x => x.id === s.classId);
+      return c && c.grade === g;
+    }).map(s => s.id);
+    const scores = db.grades.filter(x => ids.includes(x.studentId)).map(x => x.score);
+    return { grade: g, count: ids.length, avg: avg(scores) };
+  });
+
+  return `
+    <div class="page-head">
+      <h3>Administration Dashboard</h3>
+      <p>Overview of Goro Secondary School — ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="stat">
+        <div class="lbl">Students</div>
+        <div class="val">${totalStudents}</div>
+        <div class="sub">enrolled</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Teachers</div>
+        <div class="val">${totalTeachers}</div>
+        <div class="sub">active staff</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">Classes</div>
+        <div class="val">${totalClasses}</div>
+        <div class="sub">sections</div>
+      </div>
+      <div class="stat ${collection >= 70 ? 'g' : 'r'}">
+        <div class="lbl">Fee Collection</div>
+        <div class="val">${collection.toFixed(0)}%</div>
+        <div class="sub">${money(paid)} / ${money(billed)} ${CURRENCY}</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h4>Average score by grade level</h4>
+          <span class="tag">All subjects</span>
+        </div>
+        <div class="card-body">
+          ${byGrade.map(b => `
+            <div class="bar-row">
+              <span>Grade ${b.grade}</span>
+              <div class="bar-track"><div class="bar-fill ${b.avg >= 80 ? 'g' : b.avg >= 70 ? '' : 'a'}" style="width:${b.avg.toFixed(1)}%"></div></div>
+              <span class="bar-val">${b.avg.toFixed(1)}%</span>
+            </div>
+          `).join('')}
+          <div style="margin-top:16px;font-size:12.5px;color:var(--muted)">
+            Enrolment: ${byGrade.map(b => `Grade ${b.grade}: ${b.count}`).join(' · ')}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h4>Recent announcements</h4>
+          <span class="tag">${db.announcements.length} total</span>
+        </div>
+        <div class="card-body tight">
+          ${db.announcements.slice(0, 4).map(a => `
+            <div class="ann">
+              <h5>${esc(a.title)}</h5>
+              <p>${esc(a.body.slice(0, 110))}${a.body.length > 110 ? '…' : ''}</p>
+              <div class="meta">${esc(a.author)} · ${fmtDate(a.date)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function viewAdminStudents() {
+  setTitle('Students');
+  const q = (state.search || '').toLowerCase();
+  const list = db.students.filter(s =>
+    !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q)
+  );
+
+  return `
+    <div class="page-head">
+      <h3>Students</h3>
+      <p>Full enrolment register — ${db.students.length} students.</p>
+    </div>
+
+    <div class="select-row">
+      <input class="date-input" style="min-width:260px" placeholder="Search by name or ID…"
+             value="${esc(state.search || '')}" data-change="student-search" />
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Enrolment register</h4>
+        <span class="tag">${list.length} shown</span>
+      </div>
+      <div class="card-body tight" style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Student</th><th>Class</th><th>Gender</th><th>Average</th><th>Attendance</th><th>Fees</th></tr>
+          </thead>
+          <tbody>
+            ${list.map(s => {
+              const o = studentOverall(s.id);
+              const gi = gradeInfo(o);
+              const att = studentAttendance(s.id);
+              const fee = studentFees(s.id);
+              return `<tr>
+                <td style="font-family:ui-monospace,monospace;font-size:12.5px">${esc(s.id)}</td>
+                <td><span class="avatar-sm">${esc(initials(s.name))}</span>${esc(s.name)}</td>
+                <td>${esc(className(s.classId))}</td>
+                <td>${esc(s.gender)}</td>
+                <td><b>${o.toFixed(1)}%</b> <span class="pill ${gi.cls}">${gi.letter}</span></td>
+                <td>${att.rate.toFixed(0)}%</td>
+                <td>${fee.balance > 0
+                  ? `<span class="pill p-d">${money(fee.balance)} ${CURRENCY} due</span>`
+                  : `<span class="pill p-ok">Cleared</span>`}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        ${list.length === 0 ? '<div class="empty">No students match your search.</div>' : ''}
+      </div>
+    </div>
+  `;
+}
+
+function viewAdminTeachers() {
+  setTitle('Teachers');
+  return `
+    <div class="page-head">
+      <h3>Teachers</h3>
+      <p>Teaching staff and class assignments.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Staff register</h4>
+        <span class="tag">${db.teachers.length} teachers</span>
+      </div>
+      <div class="card-body tight" style="overflow-x:auto">
+        <table>
+          <thead><tr><th>ID</th><th>Teacher</th><th>Subject</th><th>Classes</th><th>Phone</th><th>Email</th></tr></thead>
+          <tbody>
+            ${db.teachers.map(t => `
+              <tr>
+                <td style="font-family:ui-monospace,monospace;font-size:12.5px">${esc(t.id)}</td>
+                <td><span class="avatar-sm">${esc(initials(t.name))}</span>${esc(t.name)}</td>
+                <td>${esc(subjectName(t.subjectId))}</td>
+                <td>${t.classIds.map(cid => esc(className(cid))).join(', ')}</td>
+                <td>${esc(t.phone)}</td>
+                <td style="font-size:12.5px">${esc(t.email)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewAdminClasses() {
+  setTitle('Classes');
+  return `
+    <div class="page-head">
+      <h3>Classes</h3>
+      <p>Class sections, homeroom teachers and performance.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:22px">
+      ${db.classes.map(c => {
+        const ca = classAverage(c.id);
+        return `
+          <div class="stat ${ca >= 80 ? 'g' : ca >= 70 ? '' : 'a'}">
+            <div class="lbl">${esc(c.name)}</div>
+            <div class="val">${c.studentIds.length}</div>
+            <div class="sub">students · avg ${ca.toFixed(1)}%</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Class register</h4>
+        <span class="tag">${db.classes.length} sections</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead><tr><th>Class</th><th>Grade</th><th>Section</th><th>Homeroom Teacher</th><th>Students</th><th>Average</th></tr></thead>
+          <tbody>
+            ${db.classes.map(c => {
+              const ca = classAverage(c.id);
+              const gi = gradeInfo(ca);
+              return `<tr>
+                <td><b>${esc(c.name)}</b></td>
+                <td>${c.grade}</td>
+                <td>${esc(c.section)}</td>
+                <td>${esc(teacherName(c.homeroom))}</td>
+                <td>${c.studentIds.length}</td>
+                <td><b>${ca.toFixed(1)}%</b> <span class="pill ${gi.cls}">${gi.letter}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewAdminFees() {
+  setTitle('Fees');
+  const billed = db.fees.reduce((s, f) => s + f.amount, 0);
+  const paid = db.fees.reduce((s, f) => s + f.paid, 0);
+  const balance = billed - paid;
+  const collection = billed ? (paid / billed) * 100 : 0;
+
+  const byClass = db.classes.map(c => {
+    const ids = db.students.filter(s => s.classId === c.id).map(s => s.id);
+    const f = db.fees.filter(x => ids.includes(x.studentId));
+    const b = f.reduce((s, x) => s + x.amount, 0);
+    const p = f.reduce((s, x) => s + x.paid, 0);
+    return { name: c.name, billed: b, paid: p, pct: b ? (p / b) * 100 : 0 };
+  });
+
+  return `
+    <div class="page-head">
+      <h3>Fee Management</h3>
+      <p>School fee billing and collection overview.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="stat">
+        <div class="lbl">Total Billed</div>
+        <div class="val">${money(billed)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Collected</div>
+        <div class="val">${money(paid)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+      <div class="stat r">
+        <div class="lbl">Outstanding</div>
+        <div class="val">${money(balance)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">Collection Rate</div>
+        <div class="val">${collection.toFixed(1)}%</div>
+        <div class="sub">of billed amount</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Collection by class</h4>
+        <span class="tag">${db.classes.length} classes</span>
+      </div>
+      <div class="card-body">
+        ${byClass.map(c => `
+          <div class="bar-row">
+            <span>${esc(c.name)}</span>
+            <div class="bar-track"><div class="bar-fill ${c.pct >= 70 ? 'g' : c.pct >= 40 ? 'a' : ''}" style="width:${c.pct.toFixed(1)}%"></div></div>
+            <span class="bar-val">${c.pct.toFixed(0)}%</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function viewAdminAnalytics() {
+  setTitle('Analytics');
+  const bySubject = db.subjects.map(sub => {
+    const scores = db.grades.filter(g => g.subjectId === sub.id).map(g => g.score);
+    return { name: sub.name, avg: avg(scores), count: scores.length };
+  });
+
+  const byClass = db.classes.map(c => ({ name: c.name, avg: classAverage(c.id) }));
+
+  const attByGrade = [9, 10, 11, 12].map(g => {
+    const ids = db.students.filter(s => {
+      const c = db.classes.find(x => x.id === s.classId);
+      return c && c.grade === g;
+    }).map(s => s.id);
+    const recs = db.attendance.filter(a => ids.includes(a.studentId));
+    const present = recs.filter(a => a.status === 'present' || a.status === 'late').length;
+    return { grade: g, rate: recs.length ? (present / recs.length) * 100 : 0 };
+  });
+
+  return `
+    <div class="page-head">
+      <h3>Analytics</h3>
+      <p>Performance and attendance insights across the school.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h4>Average score by subject</h4>
+          <span class="tag">All classes</span>
+        </div>
+        <div class="card-body">
+          ${bySubject.map(b => `
+            <div class="bar-row">
+              <span style="font-size:12.5px">${esc(b.name)}</span>
+              <div class="bar-track"><div class="bar-fill ${b.avg >= 80 ? 'g' : b.avg >= 70 ? '' : 'a'}" style="width:${b.avg.toFixed(1)}%"></div></div>
+              <span class="bar-val">${b.avg.toFixed(1)}%</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h4>Average score by class</h4>
+          <span class="tag">All subjects</span>
+        </div>
+        <div class="card-body">
+          ${byClass.map(b => `
+            <div class="bar-row">
+              <span style="font-size:12.5px">${esc(b.name)}</span>
+              <div class="bar-track"><div class="bar-fill ${b.avg >= 80 ? 'g' : b.avg >= 70 ? '' : 'a'}" style="width:${b.avg.toFixed(1)}%"></div></div>
+              <span class="bar-val">${b.avg.toFixed(1)}%</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h4>Attendance rate by grade</h4>
+          <span class="tag">Last 20 school days</span>
+        </div>
+        <div class="card-body">
+          ${attByGrade.map(b => `
+            <div class="bar-row">
+              <span>Grade ${b.grade}</span>
+              <div class="bar-track"><div class="bar-fill g" style="width:${b.rate.toFixed(1)}%"></div></div>
+              <span class="bar-val">${b.rate.toFixed(1)}%</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h4>Grade distribution</h4>
+          <span class="tag">All results</span>
+        </div>
+        <div class="card-body">
+          ${['A', 'B', 'C', 'D', 'F'].map(letter => {
+            const count = db.grades.filter(g => gradeInfo(g.score).letter === letter).length;
+            const pct = (count / db.grades.length) * 100;
+            return `
+              <div class="bar-row">
+                <span>Grade ${letter}</span>
+                <div class="bar-track"><div class="bar-fill ${letter === 'A' || letter === 'B' ? 'g' : letter === 'F' ? '' : 'a'}" style="width:${pct.toFixed(1)}%"></div></div>
+                <span class="bar-val">${count}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   PARENT VIEWS
+   ========================================================= */
+
+function parentChild() {
+  const p = db.parents.find(x => x.id === state.user.refId);
+  return db.students.find(s => s.id === p.studentId);
+}
+
+function viewParentDashboard() {
+  setTitle('Dashboard');
+  const p = db.parents.find(x => x.id === state.user.refId);
+  const c = parentChild();
+  const overall = studentOverall(c.id);
+  const gpa = studentGPA(c.id);
+  const att = studentAttendance(c.id);
+  const fees = studentFees(c.id);
+  const gi = gradeInfo(overall);
+
+  return `
+    <div class="page-head">
+      <h3>Welcome, ${esc(p.name.split(' ')[0])} 👋</h3>
+      <p>Parent of ${esc(c.name)} · ${esc(className(c.classId))}</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="stat ${overall >= 80 ? 'g' : overall >= 60 ? '' : 'r'}">
+        <div class="lbl">Child's Average</div>
+        <div class="val">${overall.toFixed(1)}%</div>
+        <div class="sub">Grade ${gi.letter}</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">GPA</div>
+        <div class="val">${gpa.toFixed(2)}</div>
+        <div class="sub">out of 4.00</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Attendance</div>
+        <div class="val">${att.rate.toFixed(0)}%</div>
+        <div class="sub">${att.absent} absences</div>
+      </div>
+      <div class="stat ${fees.balance > 0 ? 'r' : 'g'}">
+        <div class="lbl">Fee Balance</div>
+        <div class="val">${money(fees.balance)}</div>
+        <div class="sub">${CURRENCY} outstanding</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h4>Subject performance</h4>
+          <span class="tag">Both terms</span>
+        </div>
+        <div class="card-body">
+          ${db.subjects.map(sub => {
+            const scores = db.grades.filter(g => g.studentId === c.id && g.subjectId === sub.id).map(g => g.score);
+            const m = avg(scores);
+            return `
+              <div class="bar-row">
+                <span style="font-size:12.5px">${esc(sub.name)}</span>
+                <div class="bar-track"><div class="bar-fill ${m >= 80 ? 'g' : m >= 70 ? '' : 'a'}" style="width:${m.toFixed(1)}%"></div></div>
+                <span class="bar-val">${m.toFixed(0)}%</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h4>Recent announcements</h4>
+          <span class="tag">For parents</span>
+        </div>
+        <div class="card-body tight">
+          ${db.announcements.filter(a => a.audience === 'all' || a.audience === 'parents').slice(0, 4).map(a => `
+            <div class="ann">
+              <h5>${esc(a.title)}</h5>
+              <p>${esc(a.body.slice(0, 120))}${a.body.length > 120 ? '…' : ''}</p>
+              <div class="meta">${esc(a.author)} · ${fmtDate(a.date)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function viewParentChild() {
+  setTitle('My Child');
+  const c = parentChild();
+  return `
+    <div class="page-head">
+      <h3>My Child</h3>
+      <p>Student profile and enrolment details.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h4>Student profile</h4></div>
+      <div class="card-body">
+        <div style="display:flex;gap:18px;align-items:center;margin-bottom:22px">
+          <div class="av" style="width:64px;height:64px;border-radius:16px;background:var(--navy);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:20px">
+            ${esc(initials(c.name))}
+          </div>
+          <div>
+            <div style="font-size:19px;font-weight:700">${esc(c.name)}</div>
+            <div style="color:var(--muted);font-size:13.5px;margin-top:3px">${esc(className(c.classId))} · Roll No. ${pad(c.rollNo, 2)}</div>
+          </div>
+        </div>
+
+        <table>
+          <tbody>
+            <tr><td style="color:var(--muted);width:200px">Student ID</td><td><b>${esc(c.id)}</b></td></tr>
+            <tr><td style="color:var(--muted)">Class</td><td>${esc(className(c.classId))}</td></tr>
+            <tr><td style="color:var(--muted)">Gender</td><td>${esc(c.gender)}</td></tr>
+            <tr><td style="color:var(--muted)">Date of Birth</td><td>${fmtDate(c.dob)}</td></tr>
+            <tr><td style="color:var(--muted)">Phone</td><td>${esc(c.phone)}</td></tr>
+            <tr><td style="color:var(--muted)">Enrolled Since</td><td>${fmtDate(c.joined)}</td></tr>
+            <tr><td style="color:var(--muted)">Status</td><td><span class="pill p-ok">${esc(c.status)}</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewParentGrades() {
+  setTitle('Grades');
+  const c = parentChild();
+  const overall = studentOverall(c.id);
+  const gpa = studentGPA(c.id);
+
+  return `
+    <div class="page-head">
+      <h3>${esc(c.name)}'s Grades</h3>
+      <p>Continuous assessment results across both terms.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:22px">
+      <div class="stat ${overall >= 80 ? 'g' : ''}">
+        <div class="lbl">Overall Average</div>
+        <div class="val">${overall.toFixed(1)}%</div>
+        <div class="sub">All subjects</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">GPA</div>
+        <div class="val">${gpa.toFixed(2)}</div>
+        <div class="sub">4.00 scale</div>
+      </div>
+      <div class="stat">
+        <div class="lbl">Class</div>
+        <div class="val" style="font-size:19px">${esc(className(c.classId))}</div>
+        <div class="sub">${esc(c.name)}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Subject results</h4>
+        <span class="tag">${db.subjects.length} subjects</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead><tr><th>Subject</th><th>Term 1</th><th>Term 2</th><th>Average</th><th>Grade</th></tr></thead>
+          <tbody>
+            ${db.subjects.map(sub => {
+              const t1 = db.grades.find(g => g.studentId === c.id && g.subjectId === sub.id && g.term === 'Term 1');
+              const t2 = db.grades.find(g => g.studentId === c.id && g.subjectId === sub.id && g.term === 'Term 2');
+              const m = avg([t1, t2].filter(Boolean).map(x => x.score));
+              const gi = gradeInfo(m);
+              return `<tr>
+                <td><b>${esc(sub.name)}</b></td>
+                <td>${t1 ? t1.score + '%' : '—'}</td>
+                <td>${t2 ? t2.score + '%' : '—'}</td>
+                <td><b>${m.toFixed(1)}%</b></td>
+                <td><span class="pill ${gi.cls}">${gi.letter}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewParentAttendance() {
+  setTitle('Attendance');
+  const c = parentChild();
+  const a = studentAttendance(c.id);
+  const recs = db.attendance.filter(x => x.studentId === c.id).slice().reverse();
+
+  return `
+    <div class="page-head">
+      <h3>${esc(c.name)}'s Attendance</h3>
+      <p>Daily attendance record for the current period.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="stat g">
+        <div class="lbl">Attendance Rate</div>
+        <div class="val">${a.rate.toFixed(1)}%</div>
+        <div class="sub">${a.total} school days</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Present</div><div class="val">${a.present}</div><div class="sub">days</div>
+      </div>
+      <div class="stat a">
+        <div class="lbl">Late</div><div class="val">${a.late}</div><div class="sub">days</div>
+      </div>
+      <div class="stat r">
+        <div class="lbl">Absent</div><div class="val">${a.absent}</div><div class="sub">days</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Daily log</h4>
+        <span class="tag">Most recent first</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead><tr><th>Date</th><th>Day</th><th>Status</th></tr></thead>
+          <tbody>
+            ${recs.slice(0, 20).map(r => {
+              const d = new Date(r.date + 'T00:00:00');
+              const cls = r.status === 'present' ? 'p-ok' : r.status === 'late' ? 'p-late' : 'p-abs';
+              return `<tr>
+                <td>${fmtDate(r.date)}</td>
+                <td>${d.toLocaleDateString('en-GB', { weekday: 'long' })}</td>
+                <td><span class="pill ${cls}">${r.status}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewParentFees() {
+  setTitle('Fees');
+  const c = parentChild();
+  const f = studentFees(c.id);
+
+  return `
+    <div class="page-head">
+      <h3>Fee Statement</h3>
+      <p>School fees for ${esc(c.name)}.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:22px">
+      <div class="stat">
+        <div class="lbl">Total Billed</div>
+        <div class="val">${money(f.billed)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+      <div class="stat g">
+        <div class="lbl">Total Paid</div>
+        <div class="val">${money(f.paid)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+      <div class="stat ${f.balance > 0 ? 'r' : 'g'}">
+        <div class="lbl">Outstanding</div>
+        <div class="val">${money(f.balance)}</div>
+        <div class="sub">${CURRENCY}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h4>Payment records</h4>
+        <span class="tag">${f.records.length} terms</span>
+      </div>
+      <div class="card-body tight">
+        <table>
+          <thead><tr><th>Term</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Due Date</th><th>Status</th></tr></thead>
+          <tbody>
+            ${f.records.map(r => {
+              const bal = r.amount - r.paid;
+              const st = bal <= 0 ? ['p-ok', 'Paid'] : r.paid > 0 ? ['p-late', 'Partial'] : ['p-abs', 'Unpaid'];
+              return `<tr>
+                <td><b>${esc(r.term)}</b></td>
+                <td>${money(r.amount)} ${CURRENCY}</td>
+                <td>${money(r.paid)} ${CURRENCY}</td>
+                <td>${money(bal)} ${CURRENCY}</td>
+                <td>${fmtDate(r.dueDate)}</td>
+                <td><span class="pill ${st[0]}">${st[1]}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   EVENT DELEGATION
+   ========================================================= */
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+
+  if (action === 'demo-login') {
+    attemptLogin(el.dataset.u, el.dataset.p);
+    return;
+  }
+
+  if (!state.user) return;
+
+  if (action === 'logout') { logout(); return; }
+
+  if (action === 'nav') {
+    state.view = el.dataset.view;
+    state.pending = {};
+    state.search = '';
+    renderShell();
+    return;
+  }
+
+  if (action === 'save-gradebook') {
+    const inputs = document.querySelectorAll('.score-input');
+    inputs.forEach(inp => {
+      const sid = inp.dataset.student;
+      const term = inp.dataset.score === '1' ? 'Term 1' : 'Term 2';
+      const raw = inp.value.trim();
+      if (raw === '') return;
+      const score = clamp(parseInt(raw, 10), 0, 100);
+      if (isNaN(score)) return;
+
+      let rec = db.grades.find(g => g.studentId === sid && g.subjectId === state.gbSubject && g.term === term);
+      if (rec) rec.score = score;
+      else db.grades.push({
+        id: `G-${sid}-${state.gbSubject}-${term}`,
+        studentId: sid, subjectId: state.gbSubject, term, score
+      });
+    });
+    saveDB();
+    toast('Gradebook saved successfully');
+    renderContent();
+    return;
+  }
+
+  if (action === 'set-att') {
+    const sid = el.dataset.student;
+    state.pending[sid] = el.dataset.s;
+    // update buttons in this row
+    const row = el.closest('td');
+    row.querySelectorAll('.att-btn').forEach(b => b.classList.remove('on'));
+    el.classList.add('on');
+    return;
+  }
+
+  if (action === 'save-attendance') {
+    Object.keys(state.pending).forEach(sid => {
+      const status = state.pending[sid];
+      let rec = db.attendance.find(a => a.studentId === sid && a.date === state.attDate);
+      if (rec) rec.status = status;
+      else db.attendance.push({ studentId: sid, date: state.attDate, status });
+    });
+    saveDB();
+    toast('Attendance saved for ' + fmtDate(state.attDate));
+    renderContent();
+    return;
+  }
+
+  if (action === 'add-announcement') {
+    const title = $('#annTitle').value.trim();
+    const body = $('#annBody').value.trim();
+    const audience = $('#annAudience').value;
+    if (!title || !body) { toast('Please enter a title and message'); return; }
+    db.announcements.unshift({
+      id: 'ANN' + (db.announcements.length + 1),
+      title, body, audience, author: 'Administration', date: todayISO()
+    });
+    saveDB();
+    toast('Announcement published');
+    renderContent();
+    return;
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-change]');
+  if (!el || !state.user) return;
+  const type = el.dataset.change;
+
+  if (type === 'gb-class')  { state.gbClass = el.value; renderContent(); }
+  if (type === 'gb-subject'){ state.gbSubject = el.value; renderContent(); }
+  if (type === 'att-class') { state.attClass = el.value; state.pending = {}; renderContent(); }
+  if (type === 'att-date')  { state.attDate = el.value; state.pending = {}; renderContent(); }
+  if (type === 'student-search') { state.search = el.value; renderContent(); }
+});
+
+document.addEventListener('input', e => {
+  const el = e.target.closest('[data-change="student-search"]');
+  if (el && state.user && state.user.role === 'admin') {
+    state.search = el.value;
+    // re-render after a short pause to keep focus manageable
+    clearTimeout(window._searchTimer);
+    window._searchTimer = setTimeout(() => {
+      const pos = el.selectionStart;
+      renderContent();
+      const inp = document.querySelector('[data-change="student-search"]');
+      if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (err) {} }
+    }, 250);
+  }
+});
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+
+db = loadDB();
+renderLogin();
+</script>
+</body>
+</html>
